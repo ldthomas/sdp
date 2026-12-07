@@ -1,0 +1,314 @@
+{
+  "tests": [
+    {
+      "reference": "g:h",
+      "expected": {
+        "uri": "g:h",
+        "scheme": "g",
+        "path": "h"
+      }
+    },
+    {
+      "reference": "g",
+      "expected": {
+        "uri": "http://a/b/c/g",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/b/c/g"
+      }
+    },
+    {
+      "reference": "/g",
+      "expected": {
+        "uri": "http://a/g",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/g"
+      }
+    },
+    {
+      "reference": "//g",
+      "expected": {
+        "uri": "http://g",
+        "scheme": "http",
+        "host": "g",
+        "hostType": "reg-name",
+        "path": ""
+      }
+    },
+    {
+      "reference": "?y",
+      "expected": {
+        "uri": "http://a/b/c/d;p?y",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/b/c/d;p",
+        "query": "y"
+      }
+    },
+    {
+      "reference": "g?y",
+      "expected": {
+        "uri": "http://a/b/c/g?y",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/b/c/g",
+        "query": "y"
+      }
+    },
+    {
+      "reference": "#s",
+      "expected": {
+        "uri": "http://a/b/c/d;p?q#s",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/b/c/d;p",
+        "query": "q",
+        "fragment": "s"
+      }
+    },
+    {
+      "reference": "g#s",
+      "expected": {
+        "uri": "http://a/b/c/g#s",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/b/c/g",
+        "fragment": "s"
+      }
+    },
+    {
+      "reference": "g?y#s",
+      "expected": {
+        "uri": "http://a/b/c/g?y#s",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/b/c/g",
+        "query": "y",
+        "fragment": "s"
+      }
+    },
+    {
+      "reference": ";x",
+      "expected": {
+        "uri": "http://a/b/c/;x",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/b/c/;x"
+      }
+    },
+    {
+      "reference": "g;x",
+      "expected": {
+        "uri": "http://a/b/c/g;x",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/b/c/g;x"
+      }
+    },
+    {
+      "reference": "g;x?y#s",
+      "expected": {
+        "uri": "http://a/b/c/g;x?y#s",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/b/c/g;x",
+        "query": "y",
+        "fragment": "s"
+      }
+    },
+    {
+      "reference": "",
+      "expected": {
+        "uri": "http://a/b/c/d;p?q",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/b/c/d;p",
+        "query": "q"
+      }
+    },
+    {
+      "reference": ".",
+      "expected": {
+        "uri": "http://a/b/c/",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/b/c/"
+      }
+    },
+    {
+      "reference": "./",
+      "expected": {
+        "uri": "http://a/b/c/",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/b/c/"
+      }
+    },
+    {
+      "reference": "..",
+      "expected": {
+        "uri": "http://a/b/",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/b/"
+      }
+    },
+    {
+      "reference": "../",
+      "expected": {
+        "uri": "http://a/b/",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/b/"
+      }
+    },
+    {
+      "reference": "../g",
+      "expected": {
+        "uri": "http://a/b/g",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/b/g"
+      }
+    },
+    {
+      "reference": "../..",
+      "expected": {
+        "uri": "http://a/",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/"
+      }
+    },
+    {
+      "reference": "../../",
+      "expected": {
+        "uri": "http://a/",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/"
+      }
+    },
+    {
+      "reference": "../../g",
+      "expected": {
+        "uri": "http://a/g",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/g"
+      }
+    },
+    {
+      "reference": ".g",
+      "expected": {
+        "uri": "http://a/b/c/.g",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/b/c/.g"
+      }
+    },
+    {
+      "reference": "g..",
+      "expected": {
+        "uri": "http://a/b/c/g..",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/b/c/g.."
+      }
+    },
+    {
+      "reference": "..g",
+      "expected": {
+        "uri": "http://a/b/c/..g",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/b/c/..g"
+      }
+    },
+    {
+      "reference": "g;x=1/y",
+      "expected": {
+        "uri": "http://a/b/c/g;x=1/y",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/b/c/g;x=1/y"
+      }
+    },
+    {
+      "reference": "g?y/./x",
+      "expected": {
+        "uri": "http://a/b/c/g?y/./x",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/b/c/g",
+        "query": "y/./x"
+      }
+    },
+    {
+      "reference": "g?y/../x",
+      "expected": {
+        "uri": "http://a/b/c/g?y/../x",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/b/c/g",
+        "query": "y/../x"
+      }
+    },
+    {
+      "reference": "g#s/./x",
+      "expected": {
+        "uri": "http://a/b/c/g#s/./x",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/b/c/g",
+        "fragment": "s/./x"
+      }
+    },
+    {
+      "reference": "g#s/../x",
+      "expected": {
+        "uri": "http://a/b/c/g#s/../x",
+        "scheme": "http",
+        "host": "a",
+        "hostType": "reg-name",
+        "path": "/b/c/g",
+        "fragment": "s/../x"
+      }
+    },
+    {
+      "reference": "Http:g",
+      "expected": {
+        "uri": "Http:g",
+        "scheme": "Http",
+        "path": "g"
+      }
+    }
+  ]
+}

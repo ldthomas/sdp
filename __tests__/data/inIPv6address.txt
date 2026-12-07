@@ -1,0 +1,21 @@
+0:00:000:0000:0001:abcd:BCDE
+0:00:000:0000:0001:abcd:BCDE:0:0
+0:0:0:0:0:0:0:0:0
+0:0:0:0:0:0:0
+abcd:BCDE:CDEF
+:abcd:BCDE:CDEF
+12AB:34CD:FFFF:11FF:12AB:34CD:256.255.255.255
+:12AB:34CD:FFFF:11FF:12AB:34CD:255.255.255.256
+00ab:34cd:ffff:00ff:02ab:34cd:000.01.200
+ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff::
+::ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff
+ffff:ffff:ffff::ffff:ffff:ffff:ffff:ffff
+ffff:ffff:ffff::ffff:ffff:ffff:1.1.1.1
+ffff:ffff:ffff:ffff::ffff:ffff:1.1.1.1
+ffff:ffff:ffff::ffff:ffff:256.255.255.255
+ffff:ffff:ffff::ffff:ffff:FFF.255.255.255
+1.1.1.1:ffff:ffff:ffff::ffff:ffff
+not an address
+notAnAddress
+::::::::::::
+#$%^&*()

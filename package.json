@@ -1,0 +1,62 @@
+{
+  "name": "@ldthomas/sdp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Complete JavaScript/TypeScript parser for SDP (RFC 8866).",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --silent --coverage",
+    "jest": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "build": "tsc",
+    "generator": "node node_modules/@ldthomas/apg-esm/dist/apg/generator.js",
+    "grammar": "node node_modules/@ldthomas/apg-esm/dist/apg/generator.js --typescript -i src/sdp-grammar.txt -o src/sdp-grammar",
+    "typedoc": "typedoc",
+    "prepare": "npm run grammar && npm run build",
+    "format": "prettier --write ."
+  },
+  "files": [
+    "dist",
+    "CONFORMANCE.md",
+    "LICENSE.md",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ldthomas/sdp.git"
+  },
+  "keywords": [
+    "SDP",
+    "RFC8866"
+  ],
+  "author": "Lowell D. Thomas <ldt@sabnf.com> (https://sabnf.com/)",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/ldthomas/sdp/issues"
+  },
+  "homepage": "https://github.com/ldthomas/sdp",
+  "jest": {
+    "testMatch": [
+      "**/__tests__/*.test.js"
+    ],
+    "bail": true,
+    "maxWorkers": 1
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "jest": "^29.7.0",
+    "prettier": "^3.9.4",
+    "typedoc": "^0.28.19",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "@ldthomas/apg-esm": "^1.1.8"
+  }
+}

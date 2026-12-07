@@ -1,0 +1,7 @@
+{
+  "entryPoints": ["src/index.ts"],
+  "out": "documentation",
+  "tsconfig": "tsconfig.json",
+  "exclude": ["**/__tests__/**"],
+  "plugin": []
+}
