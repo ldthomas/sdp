@@ -206,7 +206,7 @@ export type BandwidthField = {
 };
 export type TimeDescription = {
   t: TimeField;
-  repeat?: RepeatDescription[];
+  repeat?: RepeatDescription;
 };
 export type RepeatDescription = {
   r: RepeatField[];

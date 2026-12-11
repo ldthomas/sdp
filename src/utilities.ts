@@ -1,5 +1,55 @@
 import type * as t from './types';
 
+/**
+ * Display the SIP parser's result to the console in an organize, readable format,
+ * disregards the raw header bytes.
+ *
+ * @param result = sipParser(input)
+ * @param input the SIP message
+ *
+ * @returns void but displays result to the console.
+ */
+export function sdpResultToConsole(
+  result: t.SdpParserResult,
+  input: string | Uint8Array | Uint16Array | Uint32Array | Array<number>,
+): void {
+  if (input) {
+    console.log('\nINPUT');
+    const i = normalizeInput(input);
+    const s = charsToEscapedString(i);
+    console.log(s);
+  }
+  console.log('\nSUMMARY');
+  console.dir(result.summary, { depth: null });
+  if (result.events && result.events.length > 0) {
+    console.log('\nEVENTS');
+    console.log(formatCLI([...result.events]));
+  }
+  if (result.sdp) {
+    console.log('\nFIELDS');
+    for (const [key, value] of Object.entries(result.sdp)) {
+      // console.log(`${key}: ${value}`);
+      console.dir(value);
+      console.log(`typeof value: ${typeof value}`);
+      console.log(`Array.isArray(value): ${Array.isArray(value)}`);
+      if (key === 'time') {
+        // TBD
+      } else if (key === 'media') {
+        // TBD
+      } else {
+        if (typeof value === 'string') {
+          console.dir(value, { depth: null });
+        } else if (!Array.isArray(value)) {
+          const { raw, ...v } = value;
+          const obj = { key: v };
+          console.dir(obj, { depth: null });
+        } else {
+          console.log(`field error: for key ${key} value may not be Array`);
+        }
+      }
+    }
+  }
+}
 export function charsToEscapedString(chars: number[], offset?: number, length?: number): string {
   const beg = !offset || offset < 0 ? 0 : offset;
   const end = !length || length + beg >= chars.length ? chars.length : beg + length;

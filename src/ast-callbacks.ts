@@ -563,10 +563,7 @@ const repeatDescription: AstCallback = (state, chars, phraseIndex, phraseLength,
     const d = data as t.AstData;
     if (d.sdp.time) {
       const top = d.sdp.time[d.sdp.time.length - 1];
-      if (!top.repeat) {
-        top.repeat = [];
-      }
-      top.repeat.push({} as t.RepeatDescription);
+      top.repeat = {} as t.RepeatDescription;
     }
   }
 };
@@ -603,12 +600,9 @@ const repeatField: AstCallback = (state, chars, phraseIndex, phraseLength, data)
     if (d.sdp.time) {
       const top = d.sdp.time[d.sdp.time.length - 1];
       if (top.repeat) {
-        const topRepeat = top.repeat[top.repeat.length - 1];
-        if (!topRepeat.r) {
-          topRepeat.r = [] as t.RepeatField[];
+        if (!top.repeat.r) {
+          top.repeat.r = [] as t.RepeatField[];
         }
-        topRepeat.r.push({} as t.RepeatField);
-        const toptop = topRepeat.r[topRepeat.r.length - 1];
         const str = charsToString(chars, phraseIndex, phraseLength);
         const split = str.slice(2).trim().split(/\s+/);
         const interval = parseTypedTimeToken(split[0]);
@@ -620,7 +614,8 @@ const repeatField: AstCallback = (state, chars, phraseIndex, phraseLength, data)
           );
           return;
         }
-        toptop.interval = interval;
+        const r = {} as t.RepeatField;
+        r.interval = interval;
         const times: t.TypedTime[] = [];
         for (let i = 1; i < split.length; i++) {
           const typedTime = parseTypedTimeToken(split[i]);
@@ -634,8 +629,9 @@ const repeatField: AstCallback = (state, chars, phraseIndex, phraseLength, data)
           }
           times.push(typedTime);
         }
-        toptop.times = times;
-        toptop.raw = charsToRaw(chars, phraseIndex, phraseLength);
+        r.times = times;
+        r.raw = charsToRaw(chars, phraseIndex, phraseLength);
+        top.repeat.r.push(r);
       }
     }
   }
@@ -646,7 +642,6 @@ const zoneField: AstCallback = (state, chars, phraseIndex, phraseLength, data) =
     if (d.sdp.time) {
       const top = d.sdp.time[d.sdp.time.length - 1];
       if (top.repeat) {
-        const topRepeat = top.repeat[top.repeat.length - 1];
         const str = charsToString(chars, phraseIndex, phraseLength);
         const split = str.slice(2).trim().split(/\s+/);
         const z: t.ZoneField = { times: [], raw: charsToRaw(chars, phraseIndex, phraseLength) };
@@ -663,7 +658,7 @@ const zoneField: AstCallback = (state, chars, phraseIndex, phraseLength, data) =
           }
           z.times.push({ time: timeToken, offset: typedTime });
         }
-        topRepeat.z = z;
+        top.repeat.z = z;
       }
     }
   }

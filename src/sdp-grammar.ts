@@ -1990,7 +1990,7 @@ export default class grammar implements GrammarObject{
       str += ";----------------------RFC 5322 internet Message-------------------------------\r\n";
       str += ";------------------------------------------------------------------------------\r\n";
       str += "\r\n";
-      str += ";* see docs/rfc8866-apg-specific-changes.md\r\n";
+      str += ";* see CONFORMANCE.md\r\n";
       str += "\r\n";
     return str;
   }
