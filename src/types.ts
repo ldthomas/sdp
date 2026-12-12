@@ -116,7 +116,7 @@ export interface Logger {
   notice: (component: string, message: string, location: LineMapLocation, meta?: EventMeta) => void;
   info: (component: string, message: string, location: LineMapLocation, meta?: EventMeta) => void;
 }
-export type SdpUri = {
+export type UriField = {
   uri: string;
   scheme?: string;
   userinfo?: string;
@@ -135,7 +135,7 @@ export type SdpBody = {
   o?: OriginField;
   s?: SessionNameField;
   i?: InformationField;
-  u?: SdpUri;
+  u?: UriField;
   e?: EmailField[];
   p?: PhoneField[];
   c?: ConnectionField;

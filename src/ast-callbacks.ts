@@ -181,7 +181,7 @@ const uriField: AstCallback = (state, chars, phraseIndex, phraseLength, data) =>
   if (state === ids.SEM_PRE) {
     const d = data as t.AstData;
     d.scratch = {};
-    d.sdp.u = {} as t.SdpUri;
+    d.sdp.u = {} as t.UriField;
   } else if (state === ids.SEM_POST) {
     const d = data as t.AstData;
     if (d.sdp.u) {

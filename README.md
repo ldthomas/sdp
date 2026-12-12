@@ -18,6 +18,15 @@ const result = sdpParser(input);
 console.dir(result, { depth: null });
 ```
 
+Getter helpers can be imported as a grouped namespace:
+
+```typescript
+import { getters, sdpParser } from '@ldthomas/sdp';
+
+const result = sdpParser(input);
+const attributes = getters.getAttributes(result.sdp);
+```
+
 `input` may be any of the following:
 
 - JavaScript `string`

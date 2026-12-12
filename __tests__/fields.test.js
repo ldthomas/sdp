@@ -318,7 +318,7 @@ describe('repeat-field typed-time parsing', () => {
       'r=1000h 1000 200m\n';
     result = sdpParser(input, { strict: false, field: false, trace: false });
     expect(result.summary.valid).toBe('YES');
-    const repeat = result.sdp.time[0].repeat[0].r[0];
+    const repeat = result.sdp.time[0].repeat.r[0];
     expect(repeat.interval).toStrictEqual({ time: 1000n, unit: 'h' });
     expect(repeat.times).toStrictEqual([{ time: 1000n }, { time: 200n, unit: 'm' }]);
   });
@@ -335,7 +335,7 @@ describe('zone-field typed-time parsing', () => {
       'z=2882844526 -1h 2898848070 30m\n';
     result = sdpParser(input, { strict: false, field: false, trace: false });
     expect(result.summary.valid).toBe('YES');
-    const zone = result.sdp.time[0].repeat[0].z;
+    const zone = result.sdp.time[0].repeat.z;
     expect(zone.times).toStrictEqual([
       { time: 2882844526n, offset: { time: -1n, unit: 'h' } },
       { time: 2898848070n, offset: { time: 30n, unit: 'm' } },
@@ -368,9 +368,8 @@ describe('time-description combinations', () => {
     const parsed = parseSession('t=2873397496 2873404696\nr=7d 1h 0');
     expect(parsed.summary.valid).toBe('YES');
     expect(parsed.sdp.time).toHaveLength(1);
-    expect(parsed.sdp.time[0].repeat).toHaveLength(1);
-    expect(parsed.sdp.time[0].repeat[0].r).toHaveLength(1);
-    expect(parsed.sdp.time[0].repeat[0].z).toBeUndefined();
+    expect(parsed.sdp.time[0].repeat.r).toHaveLength(1);
+    expect(parsed.sdp.time[0].repeat.z).toBeUndefined();
   });
 
   test('one time-description with two repeat fields and a zone-field', () => {
@@ -379,9 +378,8 @@ describe('time-description combinations', () => {
     );
     expect(parsed.summary.valid).toBe('YES');
     expect(parsed.sdp.time).toHaveLength(1);
-    expect(parsed.sdp.time[0].repeat).toHaveLength(1);
-    expect(parsed.sdp.time[0].repeat[0].r).toHaveLength(2);
-    expect(parsed.sdp.time[0].repeat[0].z).toMatchObject({
+    expect(parsed.sdp.time[0].repeat.r).toHaveLength(2);
+    expect(parsed.sdp.time[0].repeat.z).toMatchObject({
       times: [
         { time: 2882844526n, offset: { time: -1n, unit: 'h' } },
         { time: 2898848070n, offset: { time: 30n, unit: 'm' } },
@@ -397,13 +395,11 @@ describe('time-description combinations', () => {
     expect(parsed.summary.valid).toBe('YES');
     expect(parsed.sdp.time).toHaveLength(2);
 
-    expect(parsed.sdp.time[0].repeat).toHaveLength(1);
-    expect(parsed.sdp.time[0].repeat[0].r).toHaveLength(1);
-    expect(parsed.sdp.time[0].repeat[0].z).toBeUndefined();
+    expect(parsed.sdp.time[0].repeat.r).toHaveLength(1);
+    expect(parsed.sdp.time[0].repeat.z).toBeUndefined();
 
-    expect(parsed.sdp.time[1].repeat).toHaveLength(1);
-    expect(parsed.sdp.time[1].repeat[0].r).toHaveLength(2);
-    expect(parsed.sdp.time[1].repeat[0].z.times).toStrictEqual([
+    expect(parsed.sdp.time[1].repeat.r).toHaveLength(2);
+    expect(parsed.sdp.time[1].repeat.z.times).toStrictEqual([
       { time: 3034423619n, offset: { time: -30n, unit: 'm' } },
       { time: 3042462419n, offset: { time: 20n, unit: 'm' } },
     ]);

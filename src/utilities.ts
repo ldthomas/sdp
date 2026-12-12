@@ -1,4 +1,5 @@
 import type * as t from './types';
+import * as g from './sdp-getters.js';
 
 /**
  * Display the SIP parser's result to the console in an organize, readable format,
@@ -9,7 +10,7 @@ import type * as t from './types';
  *
  * @returns void but displays result to the console.
  */
-export function sdpResultToConsole(
+export function consoleResult(
   result: t.SdpParserResult,
   input: string | Uint8Array | Uint16Array | Uint32Array | Array<number>,
 ): void {
@@ -25,26 +26,143 @@ export function sdpResultToConsole(
     console.log('\nEVENTS');
     console.log(formatCLI([...result.events]));
   }
-  if (result.sdp) {
+  let res;
+  const s = result.sdp;
+  if (s) {
     console.log('\nFIELDS');
-    for (const [key, value] of Object.entries(result.sdp)) {
-      // console.log(`${key}: ${value}`);
-      console.dir(value);
-      console.log(`typeof value: ${typeof value}`);
-      console.log(`Array.isArray(value): ${Array.isArray(value)}`);
-      if (key === 'time') {
-        // TBD
-      } else if (key === 'media') {
-        // TBD
-      } else {
-        if (typeof value === 'string') {
-          console.dir(value, { depth: null });
-        } else if (!Array.isArray(value)) {
-          const { raw, ...v } = value;
-          const obj = { key: v };
-          console.dir(obj, { depth: null });
-        } else {
-          console.log(`field error: for key ${key} value may not be Array`);
+    res = g.getVersion(s);
+    if (res) {
+      const { raw, ...d } = res;
+      console.log('v: version-field');
+      console.dir(d, { depth: null });
+    }
+    res = g.getOrigin(s);
+    if (res) {
+      const { raw, ...d } = res;
+      console.log('o: origin-field');
+      console.dir(d, { depth: null });
+    }
+    res = g.getSessionName(s);
+    if (res) {
+      const { raw, ...d } = res;
+      console.log('s: session-name-field');
+      console.dir(d, { depth: null });
+    }
+    res = g.getInformation(s);
+    if (res) {
+      const { raw, ...d } = res;
+      console.log('i: information-field');
+      console.dir(d, { depth: null });
+    }
+    res = g.getUri(s);
+    if (res) {
+      const { raw, ...d } = res;
+      console.log('u: uri-field');
+      console.dir(d, { depth: null });
+    }
+    res = g.getEmails(s);
+    if (res) {
+      console.log('emails');
+      for (const field of res) {
+        const { raw, ...d } = field;
+        console.log('e: email-field');
+        console.dir(d, { depth: null });
+      }
+    }
+    res = g.getPhones(s);
+    if (res) {
+      for (const field of res) {
+        const { raw, ...d } = field;
+        console.log('p: phone-field');
+        console.dir(d, { depth: null });
+      }
+    }
+    res = g.getConnection(s);
+    if (res) {
+      const { raw, ...d } = res;
+      console.log('c: connection-field');
+      console.dir(d, { depth: null });
+    }
+    res = g.getBandwidths(s);
+    if (res) {
+      for (const field of res) {
+        const { raw, ...d } = field;
+        console.log('b: bandwidth-field');
+        console.dir(d, { depth: null });
+      }
+    }
+    res = g.getTimes(s);
+    if (res) {
+      for (const desc of res) {
+        if (desc.t) {
+          const { raw, ...d } = desc.t;
+          console.log('t: time-field');
+          console.dir(d, { depth: null });
+        }
+        if (desc.repeat) {
+          const rep = desc.repeat.r;
+          if (rep) {
+            for (const r of rep) {
+              const { raw, ...d } = r;
+              console.log('r: repeat-field');
+              console.dir(d, { depth: null });
+            }
+          }
+          const zon = desc.repeat.z;
+          if (zon) {
+            const { raw, ...d } = desc.t;
+            console.log('z: zone-field');
+            console.dir(d, { depth: null });
+          }
+        }
+      }
+    }
+    res = g.getAttributes(s);
+    if (res) {
+      for (const field of res) {
+        const { raw, ...d } = field;
+        console.log('a: attribute-field');
+        console.dir(d, { depth: null });
+      }
+    }
+    res = g.getMedia(s);
+    if (res) {
+      for (const media of res) {
+        const m = g.getMediaField(media);
+        if (m) {
+          const { raw, ...d } = m;
+          console.log('m: media-field');
+          console.dir(d, { depth: null });
+        }
+        const i = g.getMediaInformation(media);
+        if (i) {
+          const { raw, ...d } = i;
+          console.log('m: media-field');
+          console.dir(d, { depth: null });
+        }
+        const carray = g.getMediaConnections(media);
+        if (carray) {
+          for (const c of carray) {
+            const { raw, ...d } = c;
+            console.log('c: connection-field');
+            console.dir(d, { depth: null });
+          }
+        }
+        const barray = g.getMediaConnections(media);
+        if (barray) {
+          for (const b of barray) {
+            const { raw, ...d } = b;
+            console.log('b: bandwidth-field');
+            console.dir(d, { depth: null });
+          }
+        }
+        const aarray = g.getMediaConnections(media);
+        if (aarray) {
+          for (const a of aarray) {
+            const { raw, ...d } = a;
+            console.log('a: attribute-field');
+            console.dir(d, { depth: null });
+          }
         }
       }
     }
