@@ -1708,7 +1708,7 @@ export default class grammar implements GrammarObject{
       str += ";                      %s\"uri:\" uri\r\n";
       str += "                      ; NOTE: These names are case-sensitive.\r\n";
       str += "key-type =            1*(%d0-9/%d11-12/%d14-255) ; any byte except CR or LF\r\n";
-      str += "                      ; * see ref\r\n";
+      str += "                      ; * see ref, it is going to be ignored no matter what it is\r\n";
       str += "base64      =         *base64-unit [base64-pad]\r\n";
       str += "base64-unit =         4base64-char\r\n";
       str += "base64-pad  =         2base64-char %s\"==\" / 3base64-char %s\"=\"\r\n";

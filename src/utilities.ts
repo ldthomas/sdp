@@ -2,11 +2,13 @@ import type * as t from './types';
 import * as g from './sdp-getters.js';
 
 /**
- * Display the SIP parser's result to the console in an organize, readable format,
- * disregards the raw header bytes.
+ * Display the SDP parser's result to the console in flat format.
+ * Displays the field objects in a one-to-one correspondence to
+ * the input SDP session description.
+ * Omitts the raw header bytes.
  *
- * @param result = sipParser(input)
- * @param input the SIP message
+ * @param result the returned result from result = sdpParser(input)
+ * @param input the SDP session description
  *
  * @returns void but displays result to the console.
  */
@@ -137,7 +139,7 @@ export function consoleResult(
         const i = g.getMediaInformation(media);
         if (i) {
           const { raw, ...d } = i;
-          console.log('m: media-field');
+          console.log('i: information-field');
           console.dir(d, { depth: null });
         }
         const carray = g.getMediaConnections(media);
@@ -148,7 +150,7 @@ export function consoleResult(
             console.dir(d, { depth: null });
           }
         }
-        const barray = g.getMediaConnections(media);
+        const barray = g.getMediaBandwidths(media);
         if (barray) {
           for (const b of barray) {
             const { raw, ...d } = b;
@@ -156,7 +158,7 @@ export function consoleResult(
             console.dir(d, { depth: null });
           }
         }
-        const aarray = g.getMediaConnections(media);
+        const aarray = g.getMediaAttributes(media);
         if (aarray) {
           for (const a of aarray) {
             const { raw, ...d } = a;
