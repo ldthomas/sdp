@@ -7,7 +7,7 @@ const input =
   's=demo\n' +
   'i=info\n' +
   'u=https://example.com\n' +
-  'e=Alice B. Tokless <local.part@  foo . bar .baz (xxx) (comment)>\n' +
+  'e=Alice B. Toklas  <local.part@  foo . bar .baz (xxx) (comment)>\n' +
   'e=alice@foo.bar.baz\n' +
   'p=+1-202-555-0100 (office)\n' +
   'p=+1-800-555-1234\n' +
@@ -49,8 +49,96 @@ describe('getter tests: fields', () => {
   });
   test('origin-field', () => {
     const field = g.getOrigin(sdp);
-    console.dir(field, { depth: null });
     expect(field.username).toBe('-');
     expect(field.address).toBe('223.255.255.255');
+  });
+  test('session-name-field', () => {
+    const field = g.getSessionName(sdp);
+    expect(field.sessionName).toBe('demo');
+  });
+  test('information-field', () => {
+    const field = g.getInformation(sdp);
+    expect(field.information).toBe('info');
+  });
+  test('uri-field', () => {
+    const field = g.getUri(sdp);
+    expect(field.scheme).toBe('https');
+    expect(field.host).toBe('example.com');
+  });
+  test('email-fields', () => {
+    const fields = g.getEmails(sdp);
+    expect(fields.length).toBe(2);
+    expect(fields[0].displayName).toBe('Alice B. Toklas');
+    expect(fields[1].displayName).toBeUndefined();
+    expect(fields[1].local).toBe('alice');
+  });
+  test('phone-fields', () => {
+    const fields = g.getPhones(sdp);
+    expect(fields.length).toBe(2);
+    expect(fields[0].phone).toBe('+1-202-555-0100');
+    expect(fields[0].comment).toBe('office');
+    expect(fields[1].phone).toBe('+1-800-555-1234');
+    expect(fields[1].comment).toBeUndefined();
+  });
+  test('connection-field', () => {
+    const field = g.getConnection(sdp);
+    expect(field.nettype).toBe('IN');
+    expect(field.addrtype).toBe('IP4');
+    expect(field.address).toBe('223.255.255.255');
+  });
+  test('bandwidth-fields', () => {
+    const fields = g.getBandwidths(sdp);
+    expect(fields.length).toBe(2);
+    expect(fields[0].type).toBe('CT');
+    expect(fields[0].bandwidth).toBe(128);
+    expect(fields[1].type).toBe('BF');
+    expect(fields[1].bandwidth).toBe(256);
+  });
+  test('attribute-fields', () => {
+    const fields = g.getAttributes(sdp);
+    expect(fields.length).toBe(2);
+    expect(fields[0].name).toBe('group');
+    expect(fields[0].value).toBe('BUNDLE 0 1');
+    expect(fields[1].name).toBe('setup');
+    expect(fields[1].value).toBe('actpass');
+  });
+});
+describe('getter tests: time-descriptions', () => {
+  const times = g.getTimes(sdp);
+  test('1st time-field', () => {
+    let field = g.getTime(times[0]);
+    expect(field.start).toBe(2873397496n);
+    expect(field.stop).toBe(2873404696n);
+    let fields = g.getRepeats(times[0]);
+    expect(fields.length).toBe(3);
+    expect(fields[0].interval).toEqual({ time: 7n, unit: 'd' });
+    expect(fields[0].times).toEqual([{ time: 1n, unit: 'h' }, { time: 0n }]);
+    expect(fields[1].interval).toEqual({ time: 8n, unit: 'd' });
+    expect(fields[1].times).toEqual([{ time: 2n, unit: 'h' }, { time: 1n }]);
+    expect(fields[2].interval).toEqual({ time: 9n, unit: 'd' });
+    expect(fields[2].times).toEqual([{ time: 2n, unit: 'h' }, { time: 3n }]);
+    field = g.getZone(times[0]);
+    expect(field.times).toEqual([
+      { time: 2882844526n, offset: { time: -1n, unit: 'h' } },
+      { time: 2898848070n, offset: { time: 30n, unit: 'm' } },
+    ]);
+  });
+  test('2nd time-field', () => {
+    let field = g.getTime(times[1]);
+    expect(field.start).toBe(2873397496n);
+    expect(field.stop).toBe(2873404696n);
+    let fields = g.getRepeats(times[1]);
+    expect(fields.length).toBe(3);
+    expect(fields[0].interval).toEqual({ time: 1n, unit: 'd' });
+    expect(fields[0].times).toEqual([{ time: 2n, unit: 'h' }, { time: 3n }]);
+    expect(fields[1].interval).toEqual({ time: 4n, unit: 'd' });
+    expect(fields[1].times).toEqual([{ time: 5n, unit: 'h' }, { time: 6n }]);
+    expect(fields[2].interval).toEqual({ time: 7n, unit: 'd' });
+    expect(fields[2].times).toEqual([{ time: 8n, unit: 'h' }, { time: 9n }]);
+    field = g.getZone(times[1]);
+    expect(field.times).toEqual([
+      { time: 2882844526n, offset: { time: -1n, unit: 'h' } },
+      { time: 2898848070n, offset: { time: 30n, unit: 'm' } },
+    ]);
   });
 });
