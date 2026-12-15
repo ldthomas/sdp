@@ -2,15 +2,16 @@ import type * as t from './types';
 import * as g from './sdp-getters.js';
 
 /**
- * Display the SDP parser's result to the console in flat format.
- * Displays the field objects in a one-to-one correspondence to
- * the input SDP session description.
- * Omitts the raw header bytes.
+ * Displays the SDP parser result in a flat format in the console.
  *
- * @param result the returned result from result = sdpParser(input)
- * @param input the SDP session description
+ * The output presents the parsed field objects in one-to-one correspondence
+ * with the fields in the input SDP session description. Raw header bytes
+ * are omitted.
  *
- * @returns void but displays result to the console.
+ * @param result - The result returned by `sdpParser(input)`.
+ * @param input - (optional) The input SDP session description.
+ *
+ * @returns `void`. Output is written to the console.
  */
 export function consoleResult(
   result: t.SdpParserResult,
@@ -64,7 +65,6 @@ export function consoleResult(
     }
     res = g.getEmails(s);
     if (res) {
-      console.log('emails');
       for (const field of res) {
         const { raw, ...d } = field;
         console.log('e: email-field');

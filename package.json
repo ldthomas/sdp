@@ -1,6 +1,6 @@
 {
   "name": "@ldthomas/sdp",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "description": "Complete JavaScript/TypeScript parser for SDP (RFC 8866).",
   "main": "dist/index.js",

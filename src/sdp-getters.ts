@@ -1,18 +1,22 @@
 /**
- * Getter functions for easy retrieval of fields from the parsed SDP object.
- * In the documentation below the sdp object will be `sdp` as defined in the
- * application code:
+ * Provides getter functions for convenient access to fields in a parsed
+ * SDP object.
  *
+ * The examples below refer to the SDP object as `sdp`, obtained from the
+ * parser result:
+ *
+ * ```ts
+ * const result = sdpParser(input);
+ * const sdp = result.sdp;
  * ```
- * const result = sipParser(input);
- * const sdp = result.sdp
- * ```
- * Getters with singular names will return a single field or `undefined`.
- * Getters with plural names will return an array or `undefined`.
- * For fields that can occur multiple times an array of fields is returned
- * even is there is only one field.
- * In the case of `time` and `media`
- * an array of descriptions is returened even if there is only one description.
+ *
+ * Getter naming determines the return type:
+ * - Singular names return a single field or `undefined`.
+ * - Plural names return an array of fields or `undefined`.
+ *
+ * Fields that may occur multiple times always return an array, even when
+ * only one occurrence is present. This also applies to `time` and `media`
+ * descriptions.
  *
  * @packageDocumentation
  */

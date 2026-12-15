@@ -12,8 +12,8 @@ const input =
   'p=+1-202-555-0100 (office)\n' +
   'p=+1-800-555-1234\n' +
   'c=IN IP4 223.255.255.255\n' +
-  'b=CT:128\n' +
-  'b=BF:256\n' +
+  'b=AS:128\n' +
+  'b=CT:512\n' +
   't=2873397496 2873404696\n' +
   'r=7d 1h 0\n' +
   'r=8d 2h 1\n' +
@@ -34,8 +34,8 @@ const input =
   'm=video 51372 RTP/AVP 99\n' +
   'c=IN IP6 2001:db8::2\n' +
   'c=IN IP4 1.1.1.255\n' +
-  'b=CT:128\n' +
-  'b=BF:256\n' +
+  'b=AS:128\n' +
+  'b=CT:512\n' +
   'a=rtcp:5005\n' +
   'a=ptime:20\n' +
   'a=rtpmap:99 h263-1998/90000\n';
@@ -89,10 +89,10 @@ describe('getter tests: fields', () => {
   test('bandwidth-fields', () => {
     const fields = g.getBandwidths(sdp);
     expect(fields.length).toBe(2);
-    expect(fields[0].type).toBe('CT');
+    expect(fields[0].type).toBe('AS');
     expect(fields[0].bandwidth).toBe(128);
-    expect(fields[1].type).toBe('BF');
-    expect(fields[1].bandwidth).toBe(256);
+    expect(fields[1].type).toBe('CT');
+    expect(fields[1].bandwidth).toBe(512);
   });
   test('attribute-fields', () => {
     const fields = g.getAttributes(sdp);
@@ -140,5 +140,93 @@ describe('getter tests: time-descriptions', () => {
       { time: 2882844526n, offset: { time: -1n, unit: 'h' } },
       { time: 2898848070n, offset: { time: 30n, unit: 'm' } },
     ]);
+  });
+});
+describe('getter tests: media-descriptions', () => {
+  const media = g.getMedia(sdp);
+  test('media-descriptions', () => {
+    expect(media.length).toBe(3);
+  });
+  test('1st media-description', () => {
+    let field = g.getMediaField(media[0]);
+    expect(field.media).toBe('audio');
+    expect(field.port).toBe(49170);
+    expect(field.protocol).toBe('RTP/AVP');
+    field = g.getMediaInformation(media[0]);
+    expect(field.information).toBe('audio info');
+    field = g.getMediaConnections(media[0]);
+    expect(field.length).toBe(1);
+    expect(field[0].nettype).toBe('IN');
+    expect(field[0].addrtype).toBe('IP4');
+    expect(field[0].address).toBe('198.51.100.1');
+  });
+  test('2nd media-description', () => {
+    let field = g.getMediaField(media[1]);
+    expect(field.media).toBe('audio');
+    expect(field.port).toBe(49180);
+    expect(field.protocol).toBe('RTP/AVP');
+    field = g.getMediaInformation(media[1]);
+    expect(field).toBeUndefined();
+    field = g.getMediaConnections(media[1]);
+    expect(field.length).toBe(1);
+    expect(field[0].nettype).toBe('IN');
+    expect(field[0].addrtype).toBe('IP4');
+    expect(field[0].address).toBe('198.51.100.1');
+  });
+  test('3rd media-description', () => {
+    let field = g.getMediaField(media[2]);
+    expect(field.media).toBe('video');
+    expect(field.port).toBe(51372);
+    expect(field.protocol).toBe('RTP/AVP');
+    expect(field.format[0]).toBe('99');
+    field = g.getMediaInformation(media[2]);
+    expect(field).toBeUndefined();
+    field = g.getMediaConnections(media[2]);
+    expect(field.length).toBe(2);
+    expect(field[0].nettype).toBe('IN');
+    expect(field[0].addrtype).toBe('IP6');
+    expect(field[0].address).toBe('2001:db8::2');
+    expect(field[1].nettype).toBe('IN');
+    expect(field[1].addrtype).toBe('IP4');
+    expect(field[1].address).toBe('1.1.1.255');
+    field = g.getMediaBandwidths(media[2]);
+    expect(field.length).toBe(2);
+    expect(field[0].type).toBe('AS');
+    expect(field[0].bandwidth).toBe(128);
+    expect(field[1].type).toBe('CT');
+    expect(field[1].bandwidth).toBe(512);
+    field = g.getMediaAttributes(media[2]);
+    expect(field.length).toBe(3);
+    expect(field[0].name).toBe('rtcp');
+    expect(field[1].name).toBe('ptime');
+    expect(field[2].name).toBe('rtpmap');
+  });
+});
+describe('getter tests: get attributes by name', () => {
+  test('group', () => {
+    const fields = g.getAttributesByName(sdp, 'group');
+    expect(fields.length).toBe(1);
+    expect(fields[0].name).toBe('group');
+  });
+  test('setup', () => {
+    const fields = g.getAttributesByName(sdp, 'setup');
+    expect(fields.length).toBe(1);
+    expect(fields[0].name).toBe('setup');
+  });
+});
+describe('getter tests: get media attributes by name', () => {
+  const media = g.getMedia(sdp);
+  test('rtcp', () => {
+    expect(media.length).toBe(3);
+    let fields = g.getMediaAttributesByName(media[0], 'rtcp');
+    expect(fields).toBeUndefined();
+    fields = g.getMediaAttributesByName(media[1], 'rtcp');
+    expect(fields).toBeUndefined();
+    fields = g.getMediaAttributesByName(media[2], 'rtcp');
+    expect(fields[0].value).toBe('5005');
+    fields = g.getMediaAttributesByName(media[2], 'ptime');
+    expect(fields[0].value).toBe('20');
+    fields = g.getMediaAttributesByName(media[2], 'rtpmap');
+    expect(fields[0].value).toBe('99 h263-1998/90000');
   });
 });

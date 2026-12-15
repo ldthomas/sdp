@@ -2,7 +2,7 @@ import { sdpParser } from '../dist/SdpParser.js';
 // from node app
 // import { sdpParser } from '@ldthomas/sdp';
 
-// multiple media fields in the time-description
+// multiple media fields in the media-description
 
 // NOTES:
 // 1.) all possible fields in the first media description
